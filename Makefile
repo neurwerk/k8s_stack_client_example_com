@@ -37,12 +37,12 @@ addons-check: ## Check all selected sources using the installed reviewed shared 
 	@$(TOOLING_PYTHON) scripts/check_addons.py --cluster-dir "$(CLUSTER_DIR)" --source-cache "$(SOURCE_CACHE)" --kube-version "$(KUBE_VERSION)" --api-version external-secrets.io/v1 --api-version traefik.io/v1alpha1 --api-version cert-manager.io/v1 --api-version gateway.networking.k8s.io/v1
 
 addons-project: ## Generate installable selection metadata using the published shared CLI
-	@$(ADDON_PROJECT) --client "$(CURDIR)" --cluster-dir "$(CLUSTER_DIR)" --cache "$(SOURCE_CACHE)" --output "$(CLUSTER_DIR)/addon-selection.yaml"
+	@$(ADDON_PROJECT) --json --client "$(CURDIR)" --cluster-dir "$(CLUSTER_DIR)" --cache "$(SOURCE_CACHE)" --output "$(CLUSTER_DIR)/addon-selection.json"
 
 addons-projection-check: ## Reject absent or stale staged selection metadata
 	@temporary=$$(mktemp); trap 'rm -f "$$temporary"' EXIT; \
-	$(ADDON_PROJECT) --client "$(CURDIR)" --cluster-dir "$(CLUSTER_DIR)" --cache "$(SOURCE_CACHE)" --output "$$temporary"; \
-	cmp "$$temporary" "$(CLUSTER_DIR)/addon-selection.yaml"
+	$(ADDON_PROJECT) --json --client "$(CURDIR)" --cluster-dir "$(CLUSTER_DIR)" --cache "$(SOURCE_CACHE)" --output "$$temporary"; \
+	cmp "$$temporary" "$(CLUSTER_DIR)/addon-selection.json"
 
 help: ## Show this help
 	@printf "$(CYAN)Available targets:$(RESET)\n"

@@ -112,6 +112,19 @@ glitchtip:
         isPublic: true # Publish only the selected monitors.
         monitorNames: [Identity, Studio, Dify, LibreChat, Open WebUI, Langfuse, File Storage] # Exclude private management and inference details.
   adapter:
+    # Selected LibreChat rule from releases/librechat/reporting/values.yaml.
+    reportingPolicy:
+      products:
+        - id: librechat-mcp-authentication
+          match:
+            service: [librechat]
+            failure_type: [application_error]
+            json.code: [MCP_AUTHENTICATION_REJECTED]
+            json.statusCode: [403]
+          group_by: [json.serverName, json.userId, json.request_method, json.request_path, json.code, json.statusCode, json.message, json.stack]
+          drop_fields: [timestamp, requestId, request_id]
+          title: 'LibreChat MCP {json.serverName}: authentication rejected ({json.statusCode})'
+          explanation: Repeated explicit destination failures for the same caller; targetless retry messages retain exact grouping.
     enabled: true # For first setup, keep both adapter flags off until the private DSN and CA are ready.
     environment: example # Reporting environment label; choose a stable non-secret value.
     initialStartAt: '2026-11-06T00:00:00Z' # Replace with your initial activation boundary; retained state owns later cursors.
