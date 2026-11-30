@@ -7,9 +7,13 @@ resources:
   - addon-librechat-source.yaml
   - addon-open-webui-source.yaml
   - addon-pipecat-source.yaml
-  - addon-selection.yaml
   - namespaces.yaml
   - client-values.yaml
   - infrastructure.yaml
   - applications.yaml
   - flux-system
+configMapGenerator:
+  - name: addon-selection
+    namespace: flux-system
+    files: [selection.json=addon-selection.json]
+    options: {disableNameSuffixHash: true}

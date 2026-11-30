@@ -6,7 +6,7 @@ The [cluster root](../../clusters/prod-eu-1/kustomization.yaml) composes the ide
 
 The separate [`k8s-stack` source](../../clusters/prod-eu-1/platform-source.yaml) selects an exact alpha commit, requests commit signature verification, and references the operator-provisioned `k8s-stack-alpha-trust` Secret. Read `release/manifest.yaml` and `releases/` at that selected revision for package membership and prerequisites. Stable production adoption requires a separately reviewed, signed tag.
 
-The example selects the public Dify, LibreChat, Open WebUI and Pipecat add-ons through immutable Flux sources. [`config/addons.yaml`](../../config/addons.yaml) approves their credential readers and identities; [`addon-selection.yaml`](../../clusters/prod-eu-1/addon-selection.yaml) is its generated setup projection. Product values alone do not select a release package.
+The example selects the public Dify, LibreChat, Open WebUI and Pipecat add-ons through immutable Flux sources. [`config/addons.yaml`](../../config/addons.yaml) approves their credential readers and identities; [`addon-selection.json`](../../clusters/prod-eu-1/addon-selection.json) is its generated setup projection. Product values alone do not select a release package.
 
 ## Configuration flow
 

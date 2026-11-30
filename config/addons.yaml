@@ -1,7 +1,7 @@
 apiVersion: addons.neurwerk.com/v1alpha2
 kind: AddonSelection
 baseSourceRef: {kind: GitRepository, namespace: flux-system, name: k8s-stack} # Base pin lives in platform-source.yaml.
-# Approvals must match the exact selected release manifests; regenerate addon-selection.yaml after changes.
+# Approvals must match the exact selected release manifests; regenerate addon-selection.json after changes.
 addons:
   - id: dify # Public workflow and AI application builder.
     sourceRef: {kind: GitRepository, namespace: flux-system, name: dify-addon}
