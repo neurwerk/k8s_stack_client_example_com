@@ -6,4 +6,4 @@ This repository shows how a client supplies non-secret settings and orders Flux 
 - [Development](development/README.md): local editing and validation.
 - [Operations](operations/README.md): required inputs, adoption, and recovery ownership.
 
-Base owns charts and platform releases. Add-ons own optional product packages. Tooling owns setup automation, including `stack-setup`. The [shared guides](https://github.com/neurwerk/docs/blob/main/dev/architecture/README.md) describe platform-wide behavior and procedures; access to that repository may be required.
+Base owns charts and platform releases. Add-ons own optional product packages. Tooling owns setup automation, including `stack-setup`. The [shared architecture guide](https://github.com/neurwerk/docs_dev/blob/main/architecture/README.md) explains how these components work together.
