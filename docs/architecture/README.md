@@ -22,7 +22,7 @@ The example selects the public Dify, LibreChat, Open WebUI and Pipecat add-ons t
 
 Generators use stable ConfigMap names such as `client-values` and `agentgateway-product-values`, with `values.yaml` as the data key. Base's HelmReleases decide which maps they consume and in what order. Check the selected release's `valuesFrom` entries before adding settings: generating a ConfigMap does not prove that the selected chart reads it. Ordinary later values entries override earlier ones; inline HelmRelease values can take precedence.
 
-Credentials do not belong in these ConfigMaps. Base supplies secret-delivery resources, OpenBao stores application credentials, and External Secrets delivers the approved fields. [Shared authentication](https://github.com/neurwerk/docs/blob/main/dev/authentication/README.md) explains the identity boundaries; the selected release defines which configuration format implements them.
+Credentials do not belong in these ConfigMaps. Base supplies secret-delivery resources, OpenBao stores application credentials, and External Secrets delivers the approved fields. [Shared authentication](https://github.com/neurwerk/docs_dev/blob/main/architecture/authentication.md) explains the identity boundaries; the selected release defines which configuration format implements them.
 
 ## Deployment order
 
